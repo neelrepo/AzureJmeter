@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <stringProp name="TestPlan.comments">You can run me using: jmeter -Jthreads=&lt;Number of threads&gt; -Jrampup=&lt;rampup in seconds&gt; -Jduration=&lt;duration in seconds&gt; -Jiterations=&lt;Number of iterations, -1 means infinite&gt; -e -o &lt;report output folder&gt;</stringProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <stringProp name="ThreadGroup.duration">${__P(duration,3600)}</stringProp>
+        <longProp name="ThreadGroup.delay">5</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="HTTP Request">
+          <stringProp name="TestPlan.comments">Created from cURL on 2025-07-23T17:58:45.9071848</stringProp>
+          <stringProp name="HTTPSampler.domain">appbuilder-app-builder-service.qa.hitachi-ai.io</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/v1/api/appbuilder/apps</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;version&quot;: &quot;1.312&quot;,&#xd;
+  &quot;app_mode&quot;: &quot;PUBLIC&quot;,&#xd;
+  &quot;app_type&quot;: &quot;ENTERPRISE&quot;,&#xd;
+  &quot;app_status&quot;: &quot;DRAFT&quot;,&#xd;
+  &quot;app_name&quot;: &quot;TravelAssistantAppNico4&quot;,&#xd;
+  &quot;app_desc&quot;: &quot;1.9 This is a travel assistant app, that recommends the user with ways to travel from point A to B, by providing a target time and a transportation method&quot;,&#xd;
+  &quot;app_config&quot;: {&#xd;
+	&quot;tags&quot;: [&#xd;
+  	&quot;tag1&quot;,&#xd;
+  	&quot;tag6&quot;,&#xd;
+  	&quot;tag8&quot;&#xd;
+	],&#xd;
+	&quot;prompt_config&quot;: {&#xd;
+  	&quot;default_prompt_template&quot;: &quot;0569d8b8-d85a-47ea-879b-fe98d85271a6&quot;,&#xd;
+  	&quot;prompt_personality&quot;: &quot;The following is a conversation between a human and a Generative AI Platform AI Assistant. The assistant tone is friendly and orientative.&quot;,&#xd;
+  	&quot;prompt_templates&quot;: [&#xd;
+        &quot;0569d8b8-d85a-47ea-879b-fe98d85271a6&quot;&#xd;
+        ]&#xd;
+	},&#xd;
+	&quot;model_config&quot;: {&#xd;
+  	&quot;default_model&quot;: &quot;gpt_35_turbo&quot;,&#xd;
+  	&quot;models&quot;: [&#xd;
+    	{&#xd;
+      	&quot;model_name&quot;: &quot;gpt_35_turbo&quot;,&#xd;
+      	&quot;model_parameters&quot;: {&#xd;
+        	&quot;temperature&quot;: &quot;1&quot;,&#xd;
+        	&quot;top_p&quot;: &quot;0.2&quot;,&#xd;
+        	&quot;max_tokens&quot;: &quot;815&quot;,&#xd;
+            &quot;stream&quot;: &quot;false&quot;,&#xd;
+            &quot;stop&quot;: &quot;never&quot;,&#xd;
+            &quot;frequency_penalty&quot;: 1.2&#xd;
+      	}&#xd;
+    	}      &#xd;
+  	]&#xd;
+	}&#xd;
+  },&#xd;
+  &quot;conversation_info&quot;: {&#xd;
+	&quot;active_conversation&quot;: &quot;e092daee-3f82-420a-b266-11df585dc527&quot;,&#xd;
+	&quot;conversations&quot;: [&#xd;
+  	{&#xd;
+    	&quot;id&quot;: &quot;e092daee-3f82-420a-b266-11df585dc527&quot;,&#xd;
+    	&quot;name&quot;: &quot;conversation-1210&quot;,&#xd;
+    	&quot;created_by&quot;: &quot;user-101&quot;,&#xd;
+    	&quot;created_ts&quot;: &quot;2024-03-05T12:15:17&quot;,&#xd;
+    	&quot;updated_by&quot;: &quot;user-102&quot;,&#xd;
+    	&quot;updated_ts&quot;: &quot;20204-03-5T14:16:17&quot;,&#xd;
+    	&quot;messages&quot;: {&#xd;
+      	&quot;msg_count&quot;: 13,&#xd;
+      	&quot;active_messages&quot;: {&#xd;
+        	&quot;id&quot;: &quot;470c38ac-132b-4d5a-ba08-2b3702a51b6c&quot;&#xd;
+      	},&#xd;
+      	&quot;history&quot;: [&#xd;
+        	&quot;672d5726-9318-4bfa-86a1-717cba461f3d&quot;,&#xd;
+        	&quot;f7653fb2-1bc2-467a-b16b-1f929c1a42f2&quot;,&#xd;
+        	&quot;5ced4bc6-ead5-4cbf-a5a0-a41c997c715e&quot;,&#xd;
+        	&quot;fc8812ee-7e00-42cb-a8fe-a9e32342312e&quot;&#xd;
+      	]&#xd;
+    	}&#xd;
+  	}&#xd;
+	]&#xd;
+  }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP HeaderManager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="Content-Type" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="Authorization" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJKTWotamphUDJyQ1ZNbkZ4YmdyM3ozR2NacHJjaGJsZExybS02aWNlX2NzIn0.eyJleHAiOjE3NTMyOTY1OTIsImlhdCI6MTc1MzI2Nzc5MiwianRpIjoiZDZlZGY3ODctYTkwNy00MWFiLWFiM2MtN2QwNjdhZTAzZTU0IiwiaXNzIjoiaHR0cHM6Ly9pZGFtLnFhLmhpdGFjaGktYWkuaW8vYXV0aC9yZWFsbXMvZ2VuYWkiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiYzZmN2RjMDEtYWM3ZS00MzM1LWI3ZjYtMjJhOTExMTkzNGRiIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiZ2VuQUktcGxhdGZvcm0iLCJzZXNzaW9uX3N0YXRlIjoiNzMyNTM3MWUtYjAwZS00ZjE4LWEwNGUtNDVjYzIwOTQ1ODg2IiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIqIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJEYXRhc2V0IEVkaXRvciIsImRlZmF1bHQtZGF0YXNldC12aWV3LXJvbGUiLCJkZWZhdWx0LXJvbGVzLWdlbmFpIiwiZGVmYXVsdC12aWV3LXJvbGUiLCJvZmZsaW5lX2FjY2VzcyIsImRlZmF1bHQtbW9kZWwtdmlldy1yb2xlIiwiZGVmYXVsdC1jb250ZW50aHViLXZpZXctcm9sZSIsInVtYV9hdXRob3JpemF0aW9uIiwiTW9kZWwgRWRpdG9yIiwiQVBJIERldmVsb3BlciBQb3J0YWwiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6Im9wZW5pZCBlbWFpbCBwcm9maWxlIiwic2lkIjoiNzMyNTM3MWUtYjAwZS00ZjE4LWEwNGUtNDVjYzIwOTQ1ODg2IiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJHZW5lQUktVXNlci1JRCI6IjFmM2QzOGI1LWY4NmQtNGFiMS1hY2NlLTg3M2NlOWEwN2M2MSIsIm5hbWUiOiJQdnAgVGVzdGVyIiwibWZhX2VuYWJsZWQiOiJmYWxzZSIsInByZWZlcnJlZF91c2VybmFtZSI6InB2cF90ZXN0ZXJAZ2xvYmFsbG9naWMuY29tIiwiZ2l2ZW5fbmFtZSI6IlB2cCIsImZhbWlseV9uYW1lIjoiVGVzdGVyIiwiY2xpZW50X25hbWUiOiJnZW5BSS1wbGF0Zm9ybSIsImVtYWlsIjoicHZwX3Rlc3RlckBnbG9iYWxsb2dpYy5jb20ifQ.ZTLBlCOXi7sMqn59tvKH0kpujvtzoZFJ7niVJNNxsMcgsDYQ-yFBcNooBUMnBCo94y40etgrFvXJi9uidbn6I1PToUDsNMkx_yTAS4Yv9Jzzh40_0IaNMamgjitl0uyvh4HMdSv3vpLj8r2kPqQnTbLTi96nyYVV7ird48pQkZWQrUJDHeU1N07ZST-t8oRLqEP0TNRe8EQYTRNA0hECotHAY4aVcIlCkjnmyBgjiu0KNLvFiL7R-cS01zssNlvk_VjgpanRw4Rd0vbnaa8o9_HBkxI2yMMsS5XZcPh633p8e11YhkGUOwF_g28o2jUhrb3EOhSUsHXT2pxbUABkiQ</stringProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="TestPlan.comments">Created from cURL on 2025-07-23T17:58:45.9071848</stringProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP CookieManager">
+          <collectionProp name="CookieManager.cookies"/>
+          <stringProp name="TestPlan.comments">Created from cURL on 2025-07-23T17:58:45.9228091</stringProp>
+          <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+          <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+        </CookieManager>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
